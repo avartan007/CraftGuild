@@ -57,7 +57,8 @@ export const register=async(req,res)=>{
         return res.json({message:"User Created"})
 
     }catch(error){
-        return res.status(500).json({message:error.message})
+        console.error(error);
+        return res.status(500).json({message: "Internal server error"})
     }
 }
 
@@ -76,7 +77,8 @@ export const login=async(req,res)=>{
         await User.updateOne({_id: user._id}, {token});
         return res.json({token})
     }catch(error){
-        return res.status(500).json({message:error.message})
+        console.error(error);
+        return res.status(500).json({message: "Internal server error"})
     }
 
 }
@@ -101,7 +103,8 @@ export const uploadProfilePicture = async (req, res) => {
         await user.save();
         return res.json({message : "Profile picture updated"})
     } catch (error) {
-        return res.status(500).json({message:error.message})
+        console.error(error);
+        return res.status(500).json({message: "Internal server error"})
     }
 }
 
@@ -121,7 +124,8 @@ export const updateUserProfile = async (req, res) =>{
         await user.save();
         return res.json({message: "User updated"})
     }catch (error) {
-        return res.status(500).json({message:error.message})
+        console.error(error);
+        return res.status(500).json({message: "Internal server error"})
     }
 }
 
@@ -134,7 +138,8 @@ export const getUserAndProfile = async (req, res) => {
         const userProfile = await Profile.findOne({ userId : user._id }).populate('userId', 'name email username profilePicture');
         return res.json(userProfile)
     }catch (error) {
-        return res.status(500).json({message:error.message})
+        console.error(error);
+        return res.status(500).json({message: "Internal server error"})
     }
 }
 
@@ -149,7 +154,8 @@ export const updateProfileData = async (req, res) => {
         await profile_to_update.save(); 
         return res.json({message:"Profile updated"})
     } catch (error) {
-        return res.status(500).json({message:error.message})
+        console.error(error);
+        return res.status(500).json({message: "Internal server error"})
     }
 }
 
@@ -160,7 +166,8 @@ export const getAllUserProfiles = async (req, res) => {
             .populate('userId', 'name username profilePicture');
         return res.json({profiles})
     }catch (error) {
-        return res.status(500).json({message:error.message})
+        console.error(error);
+        return res.status(500).json({message: "Internal server error"})
     }
 }
 
@@ -200,7 +207,8 @@ export const sendConnectionRequest = async (req, res) => {
         await request.save();
         return res.json({message: "Request sent"});
     }catch (error) {
-        return res.status(500).json({message:error.message})
+        console.error(error);
+        return res.status(500).json({message: "Internal server error"})
     }
 }
 
@@ -213,7 +221,8 @@ export const getMyConnectionRequests = async (req, res) => {
         const connections = await ConnectionRequest.find({ userId: user._id }).populate('connectionId', 'name username email profilePicture');
         return res.json(connections);
     }catch (error) {
-        return res.status(500).json({message:error.message})
+        console.error(error);
+        return res.status(500).json({message: "Internal server error"})
     }
 }
 
@@ -226,7 +235,8 @@ export const getUserGotConnectionRequest = async (req, res) => {
         const connections = await ConnectionRequest.find({ connectionId: user._id }).populate('userId', 'name username email profilePicture');
         return res.json(connections);
     }catch (error) {
-        return res.status(500).json({message:error.message})
+        console.error(error);
+        return res.status(500).json({message: "Internal server error"})
     }
 }
 
@@ -246,7 +256,8 @@ export const acceptUserConnectionRequest = async (req, res) => {
         await connection.save();
         return res.json({message: "Request Updated"});
     }catch (error) {
-        return res.status(500).json({message:error.message})
+        console.error(error);
+        return res.status(500).json({message: "Internal server error"})
     }
 }
 
@@ -259,6 +270,7 @@ export const getUserProfileAndUserBasedOnUsername = async (req, res) => {
         const userProfile = await Profile.findOne({ userId : user._id }).populate('userId', 'name username email profilePicture');
         return res.json({"profile": userProfile});
     }catch (error) {
-        return res.status(500).json({message:error.message})
+        console.error(error);
+        return res.status(500).json({message: "Internal server error"})
     }
 }

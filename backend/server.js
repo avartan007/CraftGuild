@@ -28,9 +28,10 @@ fs.mkdirSync(uploadsDirectory, {recursive: true});
 
 app.use(cors({origin: process.env.FRONTEND_URL?.split(',').map((url) => url.trim()).filter(Boolean) || true}));
 app.use(express.json());
+app.get('/health', (_req, res) => res.status(200).json({ status: 'ok', service: 'craftguild-api' }));
 app.use(postRoutes);
 app.use(userRoutes);
-app.use(express.static(uploadsDirectory))
+app.use(express.static(uploadsDirectory, { maxAge: '7d', etag: true }));
 
 const start=async()=>{
     const mongoUrl = process.env.MONGO_URL || process.env.MONGO_DB_URI;

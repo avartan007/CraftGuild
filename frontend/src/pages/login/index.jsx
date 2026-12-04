@@ -43,7 +43,7 @@ function LoginComponent() {
       <div className={styles.container}>
         <div className={styles.cardContainer}>
           <div className={styles.cardContainer__left}>
-            <div className={styles.formEyebrow}>{userLoginMethod ? "Welcome back" : "Get started today"}</div>
+            <div className={styles.formEyebrow}>{userLoginMethod ? "Sign in" : "Create your account"}</div>
             <p className={styles.cardleft__heading}>{userLoginMethod ? "Sign in to your network" : "Create your account"}</p>
             <p className={styles.formDescription}>
               {userLoginMethod
