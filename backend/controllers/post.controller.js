@@ -21,20 +21,22 @@ export const createPost = async (req, res) => {
         await post.save();
         return res.status(200).json({message: "Post created"});
     }catch (error) {
-        return res.status(500).json({message:error.message})
+        console.error(error);
+        return res.status(500).json({message: "Internal server error"})
     }
 }
 
 export const getAllPosts = async (req, res) => {
     try {
         const viewer = req.query.token ? await User.findOne({token: req.query.token}).select("_id") : null;
-        const posts = await Post.find().populate('userId', 'name username email profilePicture');
+        const posts = await Post.find().sort({ createdAt: -1 }).limit(50).populate('userId', 'name username profilePicture');
         return res.json(posts.map((post) => ({
             ...post.toObject(),
             likedByMe: Boolean(viewer && post.likedBy?.some((id) => id.equals(viewer._id)))
         })));
     }catch (error) {
-        return res.status(500).json({message:error.message})
+        console.error(error);
+        return res.status(500).json({message: "Internal server error"})
     }
 }
 
@@ -52,7 +54,8 @@ export const deletePost = async (req, res) => {
         await Post.deleteOne({_id: post_id});
         return res.json({message: "Post deleted"});
     }catch (error) {
-        return res.status(500).json({message:error.message})
+        console.error(error);
+        return res.status(500).json({message: "Internal server error"})
     }
 }
 
@@ -73,7 +76,8 @@ export const commentPost = async (req, res) => {
         await comment.save();
         return res.status(200).json({message: "Comment added"});
     }catch (error) {
-        return res.status(500).json({message:error.message})
+        console.error(error);
+        return res.status(500).json({message: "Internal server error"})
     }
 }
 
@@ -83,10 +87,11 @@ export const get_comments_by_post = async (req, res) => {
         const post = await Post.findOne({_id: post_id});
         if(!post)
             return res.status(404).json({message: "Post not found"})
-        const comments = await Comment.find({postId: post_id}).populate("userId", "username name profilePicture");
+        const comments = await Comment.find({postId: post_id}).limit(50).populate("userId", "username name profilePicture");
         return res.json(comments.reverse());
     }catch (error) {
-        return res.status(500).json({message:error.message})
+        console.error(error);
+        return res.status(500).json({message: "Internal server error"})
     }
 }
 
@@ -104,7 +109,8 @@ export const delete_comment_of_user = async (req, res) => {
         await Comment.deleteOne({_id: comment_id});
         return res.json({message: "Comment deleted"});
     }catch (error) {
-        return res.status(500).json({message:error.message})
+        console.error(error);
+        return res.status(500).json({message: "Internal server error"})
     }
 }
 
@@ -128,6 +134,7 @@ export const increment_likes = async (req, res) => {
         await post.save();
         return res.json({likes: post.likes, likedByMe: !alreadyLiked});
     }catch (error) {
-        return res.status(500).json({message:error.message})
+        console.error(error);
+        return res.status(500).json({message: "Internal server error"})
     }
 }

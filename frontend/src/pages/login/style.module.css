@@ -19,7 +19,7 @@
 
     .cardContainer__right{
         flex: 0 0 35%;
-        background: linear-gradient(145deg, #123c75 0%, #2563a8 100%);
+        background: #123c75;
         display: flex;
         justify-content: center;
         align-items: center;
@@ -45,10 +45,9 @@
         .formEyebrow {
             color: #2671bc;
             font-size: 0.76rem;
-            font-weight: 700;
+            font-weight: 600;
             letter-spacing: 0.12em;
-            text-transform: uppercase;
-        }
+                    }
 
         .formDescription, .sideDescription {
             color: #6b7890;
@@ -58,7 +57,7 @@
 
         .sideHeading {
             font-size: 1.35rem;
-            font-weight: 700;
+            font-weight: 600;
             margin-top: 0.75rem;
         }
 
@@ -70,14 +69,13 @@
             border-radius: 18px;
             background: rgba(255,255,255,0.15);
             font-size: 1.25rem;
-            font-weight: 800;
+            font-weight: 600;
             letter-spacing: -0.08em;
         }
 
         .inputField{
             padding-inline: 1.3rem;
             padding-block: 0.8rem;
-            outline: none;
             border-radius: 10px;
             border: 1px solid silver;
             width: 100%;
@@ -108,7 +106,7 @@
             width: 100%;
             color: #34425a;
             font-size: 0.8rem;
-            font-weight: 700;
+            font-weight: 600;
         }
 
         .buttonWithOutline{
@@ -120,7 +118,7 @@
             cursor: pointer;
             border: 0;
             font: inherit;
-            font-weight: 700;
+            font-weight: 600;
             transition: transform 160ms ease, background 160ms ease;
         }
 
@@ -136,7 +134,7 @@
             border: 1px solid rgba(255,255,255,0.6);
             border-radius: 10px;
             cursor: pointer;
-            font-weight: 700;
+            font-weight: 600;
             transition: background 160ms ease;
         }
 
