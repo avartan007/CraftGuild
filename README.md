@@ -1,6 +1,6 @@
-# ProConnect
+# CraftGuild
 
-ProConnect is a full-stack professional networking application. Users can create accounts, publish posts, discover profiles, connect with other users, comment on posts, and maintain a professional profile.
+CraftGuild is a full-stack professional networking application. Users can create accounts, publish posts, discover profiles, connect with other users, comment on posts, and maintain a professional profile.
 
 ## Stack
 
